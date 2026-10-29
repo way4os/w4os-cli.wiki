@@ -1,1 +1,0 @@
-The command line to set up and manage OpenSimulator, in bash.
