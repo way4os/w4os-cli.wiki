@@ -1,5 +1,3 @@
-# Ports and firewall
-
 List the listeners configured for all instances, including protocol, purpose, and access category:
 
 ```bash

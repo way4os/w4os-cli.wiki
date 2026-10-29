@@ -1,5 +1,3 @@
-# First setup
-
 Run the interactive wizard after installation:
 
 ```bash
