@@ -1,4 +1,4 @@
-## [[OpenSim CLI|Home]]
+**[[OpenSim CLI|Home]]**
 
 - [[Installation]]
 - [[First-Setup|First setup]]
