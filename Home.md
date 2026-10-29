@@ -4,7 +4,9 @@ The command line to set up and manage OpenSimulator, in bash.
 
 OpenSim CLI is the installation and administration layer around [OpenSimulator](https://opensimulator.org/). OpenSimulator runs the virtual world; this project helps install it, configure grids and simulators, and manage them from the command line.
 
-OpenSimulator is the simulator software itself. OpenSim Engine provides the setup and management rules and performs the underlying work. OpenSim CLI provides the interactive terminal interface, questions, and commands. It complements OpenSimulator: a basic setup does not require manually editing a collection of INI files.
+OpenSimulator constitutes the simulation software itself. The OpenSim engine defines the configuration and management rules, and handles the underlying operations. The OpenSim command-line interface (CLI) provides an interactive interface, complete with prompts and commands.
+
+Together, the CLI, the engine, and other components of the ecosystem complement the OpenSimulator core—which remains unchanged—and spare users from complex maintenance tasks, such as manually editing a series of INI files to perform basic configuration.
 
 ## Why use it
 
@@ -12,16 +14,16 @@ A basic OpenSimulator setup can involve creating several configuration files, ke
 
 The package installation keeps software separate from configuration and writable data, following the usual Linux filesystem layout. The OpenSimulator core lives under `/usr/share`; configuration, persistent data, logs, and caches each have their own location instead of sharing one catch-all directory.
 
-| Data | Default location |
-| --- | --- |
-| Configuration | `/etc/opensim` |
-| Persistent state | `/var/lib/opensim` |
-| Grid and simulator data | `/var/lib/opensim/data` |
-| Logs | `/var/log/opensim` |
-| Cache | `/var/cache/opensim` |
-| Stable core | `/usr/share/opensim/0.9.3.0/` |
+| Data                        | Default location               |
+| --------------------------- | ------------------------------ |
+| Configuration               | `/etc/opensim`                 |
+| Persistent state            | `/var/lib/opensim`             |
+| Grid and simulator data     | `/var/lib/opensim/data`        |
+| Logs                        | `/var/log/opensim`             |
+| Cache                       | `/var/cache/opensim`           |
+| Stable core                 | `/usr/share/opensim/0.9.3.0/`  |
 | Development core (optional) | `/usr/share/opensim/unstable/` |
-| Custom core (optional) | `/path/to/your/opensim/dir` |
+| Custom core (optional)      | `/path/to/your/opensim/dir`    |
 
 Each grid and simulator has its own configuration within this layout. Instances run under the configured system account, independently of the administrator who invokes the CLI.
 
@@ -39,37 +41,40 @@ Most commands work across multiple configured grids and simulators. See [[Instal
 
 ## Installation options
 
-**Kickstart** (Debian and Ubuntu)
+**Kickstart** (Debian, Ubuntu, macOS)
 
-On Debian and Ubuntu, `kickstart.sh` installs the OpenSim APT packages and their dependencies. With `--setup`, it runs the initial setup wizard. The package installer targets Debian and Ubuntu; on macOS, use a source checkout and Homebrew for the CLI prerequisites.
+Download and execute `kickstart.sh`: it takes charge of downloading and installing the required packages. With `--setup` argument, it will launch the initial setup, ask minimal questions, provide a complete configuration, and start the grid and/or first simulator.
 
-**APT packages** (Debian and Ubuntu)
+**APT packages** (Debian, Ubuntu, apt- and systemd- compliant linux distributions)
 
-After configuring the Magiiic APT source, install the full set with:
+Add apt.magiiic.com to apt sources and install opensim-cli or indifidual packages:
 
-```bash
-sudo apt install opensim opensim-cli opensim-helpers
-```
+- **opensim-cli** - this app, with installs most of the packages below
+- opensim - latest stable core version (currently opensim-0.9.3.0)
+- opensim-unstable - latest dev core
+- opensim modules (dll):
+    - opensim-0.9.3.0-gloebit
+    - opensim-0.9.3.0-opensimsearch
+- opensim-helpers (web helpers for core: search, currency, offline...)
+- opensim-engine (what does the magic)
+- opensim-rest-php (rest API used by engine)
 
-The packages can also be installed individually:
-
-- `opensim-cli` — terminal interface; pulls in OpenSim Engine and the REST PHP library it uses.
-- `opensim` — selector for the latest stable core (currently `opensim-0.9.3.0`).
-- `opensim-unstable` — development core, when the unstable component is enabled.
-- `opensim-helpers` — web helpers for search, currency, offline messages, and related services.
-- `opensim-0.9.3.0-gloebit`, `opensim-0.9.3.0-opensimsearch` — optional core modules.
+See [[Installation]] for requirements and commands.
 
 See [[Installation]] for repository setup, requirements, and commands.
 
-**Source checkout**
+**git clone** (all platforms... supposedly)
 
 ```bash
 git clone https://github.com/GuduleLapointe/opensim-cli.git
 cd opensim-cli
 composer install
+./kickstart.sh # with --setup to configure the server immediately
 ```
 
-From a checkout, the CLI runs from the cloned project. On Debian and Ubuntu, `./kickstart.sh` also installs the OpenSim packages; on macOS, install the CLI prerequisites with Homebrew. See [[Installation]] for platform-specific steps.
+When launched from a git clone directory, the CLI uses sibbling packages from composer vendor/ directory, and fetches remaining third-party depencencies from their original source (apt on Debian and Ubuntu, Homebrew on macOS).
+
+See [[Installation]] for platform-specific steps.
 
 ## Detailed documentation
 
