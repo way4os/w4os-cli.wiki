@@ -1,8 +1,8 @@
-# [OpenSim CLI]
+[[OpenSim CLI|Home]]
 
-* [[Installation]]
-* [First Setup](./First-Setup)
-* [Managing Instances](./Managing-Instances)
-* [Ports and Firewall](./Ports-and-Firewall)
-* [Archives and Backups](./Archives-and-Backups)
-* [Troubleshooting](./Troubleshooting)
+- [[Installation]]
+- [[First-Setup|First setup]]
+- [[Managing-Instances|Managing instances]]
+- [[Ports-and-Firewall|Ports and firewall]]
+- [[Archives-and-Backups|Archives and backups]]
+- [[Troubleshooting]]
