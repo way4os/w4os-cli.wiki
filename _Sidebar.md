@@ -1,4 +1,4 @@
-- [[Home|OpenSim CLI]]
+[[OpenSim CLI|Home]]
 - [[Installation]]
 - [[First-Setup|First setup]]
 - [[Managing-Instances|Managing instances]]
