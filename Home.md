@@ -37,15 +37,15 @@ Each grid and simulator has its own configuration within this layout. Instances 
 - Saves and loads IAR inventory and OAR region archives, and backs up configuration, data, and databases.
 - Prepares user-cleanup and estate-ban files for review.
 
-Most commands work across multiple configured grids and simulators. See [[Installation]] and [[Managing-Instances]] to get started.
+Most commands work across multiple configured grids and simulators. See [Installation]] and [[Managing-Instances](./Installation]] and [[Managing-Instances) to get started.
 
 ## Installation options
 
-**Kickstart** (Debian, Ubuntu, macOS)
+### Kickstart (Debian, Ubuntu, macOS)
 
 Download and execute `kickstart.sh`: it takes charge of downloading and installing the required packages. With the `--setup` option, it launches the initial setup, asks minimal questions, provides a complete configuration, and starts the grid and/or first simulator.
 
-**APT packages** (Debian, Ubuntu, and other APT- and systemd-compliant Linux distributions)
+### APT packages (Debian, Ubuntu, and other APT- and systemd-compliant Linux distributions)
 
 Add apt.magiiic.com to the APT sources and install `opensim-cli` or individual packages:
 
@@ -59,9 +59,9 @@ Add apt.magiiic.com to the APT sources and install `opensim-cli` or individual p
 - **opensim-engine** — setup and management logic used by the CLI.
 - **opensim-rest-php** — REST API client used by the engine.
 
-See [[Installation]] for repository setup, requirements, and commands.
+See [Installation](./Installation) for repository setup, requirements, and commands.
 
-**git clone** (all platforms... supposedly)
+### git clone (all platforms... supposedly)
 
 ```bash
 git clone https://github.com/GuduleLapointe/opensim-cli.git
@@ -72,16 +72,16 @@ composer install
 
 When launched from a git clone directory, the CLI uses sibling ecosystem packages from Composer's `vendor/` directory and fetches remaining third-party dependencies from their original sources (APT on Debian and Ubuntu, Homebrew on macOS).
 
-See [[Installation]] for platform-specific steps.
+See [Installation](./Installation) for platform-specific steps.
 
-## Detailed documentation
+## Detailed instructions
 
-- [[Installation]] — install on Debian, Ubuntu (APT), and macOS
-- [[First-Setup]] — create a grid, standalone, or simulator setup
-- [[Managing-Instances]] — start, stop, inspect, and configure instances
-- [[Ports-and-Firewall]] — inspect listeners and prepare firewall rules
-- [[Archives-and-Backups]] — save and restore IAR/OAR archives and backups
-- [[Troubleshooting]] — requirements, permissions, and useful diagnostics
+- [Installation](./Installation) — install on Debian, Ubuntu (APT), and macOS
+- [First-Setup](./First-Setup) — create a grid, standalone, or simulator setup
+- [Managing-Instances](./Managing-Instances) — start, stop, inspect, and configure instances
+- [Ports-and-Firewall](./Ports-and-Firewall) — inspect listeners and prepare firewall rules
+- [Archives-and-Backups](./Archives-and-Backups) — save and restore IAR/OAR archives and backups
+- [Troubleshooting](./Troubleshooting) — requirements, permissions, and useful diagnostics
 
 ## Requirements
 
