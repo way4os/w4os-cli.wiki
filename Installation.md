@@ -1,3 +1,5 @@
+# Installation
+
 ## Debian or Ubuntu
 
 Download the installer, then run it. The installer installs the OpenSim packages and their dependencies; setup starts only when requested.

@@ -1,3 +1,5 @@
+# Managing Instances
+
 `opensim status` lists enabled instances, whether they are running, and a summary.
 
 ```bash

@@ -1,3 +1,5 @@
+# Troubleshooting
+
 ## Installer or APT errors
 
 - Run `./kickstart.sh --help` to check the supported options and defaults.
