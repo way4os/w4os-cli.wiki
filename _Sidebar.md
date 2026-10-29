@@ -1,6 +1,6 @@
-# [OpenSim CLI|Home](./Home)
+# [OpenSim CLI]
 
-* [Installation](./Installation)
+* [Installation]
 * [First Setup](./First-Setup)
 * [Managing Instances](./Managing-Instances)
 * [Ports and Firewall](./Ports-and-Firewall)
