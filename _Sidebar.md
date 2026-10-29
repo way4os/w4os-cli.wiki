@@ -7,4 +7,3 @@
 - [[Ports-and-Firewall]]
 - [[Archives-and-Backups]]
 - [[Troubleshooting]]
-- [[OpenSim-CLI]]
