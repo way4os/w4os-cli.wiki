@@ -9,7 +9,7 @@
 
 ## Setup permission errors
 
-Instance files belong to the `SystemUser` configured in `/etc/opensim/opensim.conf`. The user running setup must be allowed to execute commands as that account. The setup checks this before asking questions.
+Instance files belong to the `SystemUser` configured in `/etc/opensim/opensim.conf`. Run setup and management commands with access to the configured OpenSim directories. If setup reports a permission error, check the account and paths in `/etc/opensim/opensim.conf`.
 
 ## Setup or simulator startup errors
 
