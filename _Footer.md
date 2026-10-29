@@ -1,0 +1,2 @@
+---
+Part of the [OpenSimulator](https://opensimulator.org/) tools | [OpenSim Helpers](opensim-helpers.dev) | [W4OS WordPress Plugin](https://w4os.org) | Courtesy of [Speculoos World](https://speculoos.world)
