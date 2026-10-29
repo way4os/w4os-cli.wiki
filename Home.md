@@ -1,3 +1,5 @@
+# OpenSim CLI
+
 The command line to set up and manage OpenSimulator, in bash.
 
 `opensim-cli` installs and manages OpenSimulator from the terminal. It asks setup questions and presents results; the OpenSim engine performs the underlying work.
