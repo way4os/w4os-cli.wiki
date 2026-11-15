@@ -37,6 +37,12 @@ opensim ports --ufw --private-address 192.168.1.10
 - A simulator has no private listener: it is a client of the Robust private port. Simulators do not talk to each other on private or console ports (region crossings, teleports and Hypergrid use the public http port).
 - Public and private Robust URLs use the same host. Private networks are out of scope for now.
 
-Planned: `--from ADDRESS[,ADDRESS…]` (fixed public IPv4/IPv6 addresses) to print real `ufw allow from` rules for the Robust private listener, and a separate setting for the management hosts allowed on the console listeners.
+Print real `ufw allow from` rules for the Robust private port with `--from`, and for the console ports with `--manage-from`. Each takes IPv4 or IPv6 addresses (or `address/prefix`), separated by commas:
+
+```bash
+opensim ports --ufw --from 203.0.113.5,2001:db8::/64 --manage-from 198.51.100.7
+```
+
+Without them, those two kinds of ports are printed as comments.
 
 These commands report or print rules; they do not apply firewall changes. Review the output, then configure the host firewall and any upstream router or provider firewall separately. Keep console ports restricted to trusted management hosts.
