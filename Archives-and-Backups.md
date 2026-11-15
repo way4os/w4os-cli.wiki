@@ -25,6 +25,16 @@ sudo systemctl enable --now opensim-backup.timer
 
 It runs `opensim backup --keep 14` every day around 03:30 as the `opensim` user, which keeps the last 14 backups of each series.
 
+### Region backups (OAR)
+
+`opensim backup --oars [GRID [SIMULATOR]] [--keep N]` saves the OAR of every enabled region of the simulators that run, to `<BackupRoot>/<grid>/<simulator>/<grid>-<simulator>-<region>-<date>.oar` (the names sort by region, then by date). `--keep N` keeps the N newest of each region. A simulator that does not run is skipped, a region that does not answer within 15 minutes is reported as failed, and the others go on. The grid backup does not include them (`--archives` is for the OARs and IARs saved by hand). Inventories (IAR) are not scheduled: they need the password of the avatar.
+
+A second timer, not enabled by default, runs it every Sunday around 05:00 with `--keep 4`:
+
+```bash
+sudo systemctl enable --now opensim-backup-oar.timer
+```
+
 ## Inventory archives (IAR)
 
 Save an avatar inventory and load it later:
