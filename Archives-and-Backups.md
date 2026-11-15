@@ -13,6 +13,8 @@ Without `--output`, backups go to the backup root, a folder per grid and, for a 
 
 A grid backup holds the databases of Robust and of all its simulators. A restore command does not exist yet: unpack the archive and load the dumps of `db/` by hand.
 
+On a fleet where the storage box is mounted under `/var/backups`, a setting such as `BackupRoot = /var/backups/localhost/opensim/opensim-charm` groups the backups by user, then by format (`opensim-charm` is the 3.x series).
+
 ### Daily backup
 
 The package ships a systemd timer, not enabled by default:
