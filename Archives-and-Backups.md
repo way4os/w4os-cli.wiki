@@ -9,6 +9,20 @@ opensim backup my-grid my-grid.welcome --logs --archives --output /srv/backups -
 
 A backup includes configuration, data, and databases. `--logs` and `--archives` add logs and user archives. `--keep N` retains the newest N backups in the series.
 
+Without `--output`, backups go to the backup root, a folder per grid and, for a simulator, one per simulator: `<BackupRoot>/<grid>/` and `<BackupRoot>/<grid>/<simulator>/`. `BackupRoot` is a setting of `opensim.conf`; the default is `/var/backups/opensim` on a system install, a `backups` folder beside the data otherwise. It is never inside the data. The backup root must exist (a mounted storage, for example): the command stops with a message when it does not.
+
+A grid backup holds the databases of Robust and of all its simulators. A restore command does not exist yet: unpack the archive and load the dumps of `db/` by hand.
+
+### Daily backup
+
+The package ships a systemd timer, not enabled by default:
+
+```bash
+sudo systemctl enable --now opensim-backup.timer
+```
+
+It runs `opensim backup --keep 14` every day around 03:30 as the `opensim` user, which keeps the last 14 backups of each series.
+
 ## Inventory archives (IAR)
 
 Save an avatar inventory and load it later:
