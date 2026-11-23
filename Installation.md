@@ -42,7 +42,7 @@ opensim setup
 On a server that has an install of before the kit (`/opt/opensim`), the installer stops and asks for a choice: nothing runs beside it silently.
 
 - `--in-place`: its grids run where they are, under the service of the kit. Its own start (its hourly cron) is set aside, renamed `*.w4os-disabled` (rename it back to undo), and its grid is registered in place with its simulators. Add `--restart` to stop its running instances and start them again under the service.
-- `--migrate`: its own start is set aside, and the installer gives the commands that bring its grids into the layout of the kit (`opensim import`); the old install is kept as it is.
+- `--migrate`: its own start is set aside, and the installer gives the commands that bring its grids into the layout of the kit (`sudo opensim import --robust ...`). Its config and its databases are kept as they are. The folders of its data (its assets of FSAssets, its map tiles, its caches) are moved into the layout of the kit, each named in the plan, never measured first: on the same disk, at once. Add `--copy-data` to copy them instead and leave the old install whole. An import that fails moves them back. The grid then runs as the account of the kit.
 
 ```bash
 sudo ./kickstart.sh --testing --in-place
