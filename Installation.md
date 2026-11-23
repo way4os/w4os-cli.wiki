@@ -37,6 +37,18 @@ opensim setup
 
 `opensim-kit` brings the latest core and its essential modules, the command line (`w4os-cli`), the engine (`w4os-engine`), the website of a grid with its helpers (`w4os-site`) and a database server. For the command line and the engine alone: `sudo apt install --no-install-recommends w4os-cli`.
 
+## Beside an install of before the kit
+
+On a server that has an install of before the kit (`/opt/opensim`), the installer stops and asks for a choice: nothing runs beside it silently.
+
+- `--in-place`: its grids run where they are, under the service of the kit. Its own start (its hourly cron) is set aside, renamed `*.w4os-disabled` (rename it back to undo), and its grid is registered in place with its simulators. Add `--restart` to stop its running instances and start them again under the service.
+- `--migrate`: its own start is set aside, and the installer gives the commands that bring its grids into the layout of the kit (`opensim import`); the old install is kept as it is.
+
+```bash
+sudo ./kickstart.sh --testing --in-place
+sudo ./kickstart.sh --testing --in-place --restart
+```
+
 ## Options
 
 - `--yes`: accept installer defaults without confirmation
