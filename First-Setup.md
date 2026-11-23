@@ -46,6 +46,12 @@ opensim region add my-grid my-grid.moved --name "Second" --existing --oar /path/
 
 Without `--apply`, these say what they would write and change nothing. With `--oar` or `--dump`, the simulator starts once it is written, and the command waits until the region is loaded.
 
+When the old simulator was stopped cleanly, the grid took its region out (all but the regions with a role, such as the default one): there is nothing to take over, and `--existing` says so. Add it as a new region instead, without `--existing`. With `--dump`, the region keeps its UUID, the one of the dump; give `--location X,Y` to keep its place on the map:
+
+```bash
+opensim simulator add my-grid moved --region "Second" --location 1000,1001 --dump /path/to/old-simulator.sql.gz --apply
+```
+
 ## Existing region configuration
 
 To stage an existing region from its `Region.ini`:
