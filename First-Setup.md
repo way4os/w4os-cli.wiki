@@ -24,7 +24,24 @@ To prefill the wizard from a saved answer file, use `--config`. To apply a prepa
 opensim setup --apply setup.json
 ```
 
-## Existing region
+## A region the grid has already
+
+To run on this server a region the grid has already (restored, or moved from another server), answer **yes** to "Take over the region of this name the grid has already" in the wizard, or give `--existing`. The region keeps its UUID, place, size and owner, as the grid keeps them: no temporary region, nothing left on the map or in search. The setup refuses it while the simulator that runs it elsewhere answers: stop that one first.
+
+```bash
+opensim setup --existing
+```
+
+The wizard asks the grid to join and the region name as usual; give the name of the region the grid has. On a server that runs a simulator of the grid already, the same in one command:
+
+```bash
+opensim simulator add my-grid moved --region "Welcome" --existing --apply
+opensim region add my-grid my-grid.moved --name "Second" --existing --apply
+```
+
+Without `--apply`, these say what they would write and change nothing.
+
+## Existing region configuration
 
 To stage an existing region from its `Region.ini`:
 
