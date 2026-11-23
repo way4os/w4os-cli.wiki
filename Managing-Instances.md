@@ -15,6 +15,19 @@ opensim stop my-grid --simulators
 opensim restart now my-grid
 ```
 
+## The service
+
+The instances run under one service, `opensim.service`, as the sites of a web server run under it. It starts at boot once the network and the database are up, and starts the enabled instances in order (`opensim start`). `sudo systemctl stop opensim`, and a shutdown or a reboot, stop them all in order (`opensim stop now`): the simulators, then their grid.
+
+Whoever starts an instance (`opensim start` in a terminal, the engine API, the site), it is the service's: the service starts it, and it stops with the service. When the service does not run, `opensim start` says so and starts the instance on its own, outside it. Start the service then:
+
+```bash
+sudo systemctl start opensim
+sudo systemctl status opensim
+```
+
+Installing or upgrading the packages starts the service when it is enabled and stopped, and never restarts it: the running grids stay up.
+
 Enable or disable an instance without starting or stopping it immediately:
 
 ```bash
