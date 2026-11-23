@@ -97,7 +97,7 @@ See [Installation](./Installation) for platform-specific steps.
 
 Supported and tested systems:
 
-- Debian 12/13 (the website of a grid on Debian 12 is being worked on: Grav needs PHP 8.3)
+- Debian 12/13 (on Debian 12, the website of a grid runs Grav 1.7 on PHP 8.2, supported until 31 December 2026: see the [w4os plugin's README](https://github.com/way4os/grav-plugin-w4os#requirements))
 - Ubuntu 24.04/26.04
 - macOS 13.7.8+
 
