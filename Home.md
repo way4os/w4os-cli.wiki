@@ -47,16 +47,18 @@ Download and execute `kickstart.sh`: it takes charge of downloading and installi
 
 ### APT packages (Debian, Ubuntu, and other APT- and systemd-compliant Linux distributions)
 
-Add apt.magiiic.com to the APT sources and install `opensim-cli` or individual packages:
+Add apt.magiiic.com to the APT sources and install `opensim-kit` or individual packages:
 
-- **opensim-cli** — this package, which will take care of installing the needed packages below.
+- **opensim-kit** — everything a grid needs: the packages below, the website and a database server.
+- **w4os-cli** — this command line (`opensim`).
 - **opensim** — latest stable core version (currently `opensim-0.9.3.0`).
 - **opensim-unstable** — latest development core.
 - **OpenSim modules (DLLs):**
     - `opensim-0.9.3.0-gloebit`
     - `opensim-0.9.3.0-opensimsearch`
-- **opensim-helpers** — web helpers for the core (search, currency, offline messages, and more).
-- **opensim-engine** — setup and management logic used by the CLI.
+- **w4os-helpers** — web helpers for the core (search, currency, offline messages, and more).
+- **w4os-site** — the website of a grid, with its helpers.
+- **w4os-engine** — setup and management logic used by the CLI.
 - **opensim-rest-php** — REST API client used by the engine.
 
 See [Installation](./Installation) for repository setup, requirements, and commands.

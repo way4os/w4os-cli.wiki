@@ -31,9 +31,11 @@ The local machine needs `ssh` and `scp`; the target needs reachable SSH access a
 If the Magiiic APT repository is already configured:
 
 ```bash
-sudo apt install opensim opensim-cli opensim-helpers
+sudo apt install opensim-kit
 opensim setup
 ```
+
+`opensim-kit` brings the latest core and its essential modules, the command line (`w4os-cli`), the engine (`w4os-engine`), the website of a grid with its helpers (`w4os-site`) and a database server. For the command line and the engine alone: `sudo apt install --no-install-recommends w4os-cli`.
 
 ## Options
 
