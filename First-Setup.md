@@ -52,6 +52,20 @@ When the old simulator was stopped cleanly, the grid took its region out (all bu
 opensim simulator add my-grid moved --region "Second" --location 1000,1001 --dump /path/to/old-simulator.sql.gz --apply
 ```
 
+### A region of another simulator of this machine
+
+A region a simulator of this machine describes is that simulator's: `--existing` refuses it until it is taken out of it. Stop that simulator, then take the region out:
+
+```bash
+opensim stop my-grid.old
+opensim region remove my-grid "Welcome" --apply
+opensim region add my-grid my-grid.moved --name "Welcome" --existing --apply
+```
+
+`region remove` sets its file aside as `Welcome.ini.removed` (named back, the region is back in the old simulator), or takes its section out of a file that describes other regions. What it holds stays in the database of the old simulator: bring it with `--dump` of that database, or `--oar` of a save made before. Without `--apply`, it says what it would do.
+
+The region keeps the address viewers reach it at: the one of its file, else the one the grid knows it by, else the host name of the grid. `SYSTEMIP` (the address of this machine) only when none is known, and the plan says it: behind NAT or in a container, give the region its own.
+
 ## Existing region configuration
 
 To stage an existing region from its `Region.ini`:
