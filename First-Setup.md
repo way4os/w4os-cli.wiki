@@ -28,18 +28,23 @@ opensim setup --apply setup.json
 
 To run on this server a region the grid has already (restored, or moved from another server), answer **yes** to "Take over the region of this name the grid has already" in the wizard, or give `--existing`. The region keeps its UUID, place, size and owner, as the grid keeps them: no temporary region, nothing left on the map or in search. The setup refuses it while the simulator that runs it elsewhere answers: stop that one first.
 
+Its content comes with it, with one of these:
+
+- `--oar FILE`: an archive of the region (`opensim save oar` on the old server), loaded once the region runs.
+- `--dump FILE`: the dump of the database of the old simulator (`.sql` or `.sql.gz`, of `opensim backup` or `mysqldump`). The database of the new simulator is made from it before it starts, so the region keeps all it had: objects, terrain, parcels, estate. Only for a new simulator, whose database is empty.
+
 ```bash
-opensim setup --existing
+opensim setup --existing --oar /path/to/Welcome.oar
 ```
 
 The wizard asks the grid to join and the region name as usual; give the name of the region the grid has. On a server that runs a simulator of the grid already, the same in one command:
 
 ```bash
-opensim simulator add my-grid moved --region "Welcome" --existing --apply
-opensim region add my-grid my-grid.moved --name "Second" --existing --apply
+opensim simulator add my-grid moved --region "Welcome" --existing --dump /path/to/old-simulator.sql.gz --apply
+opensim region add my-grid my-grid.moved --name "Second" --existing --oar /path/to/Second.oar --apply
 ```
 
-Without `--apply`, these say what they would write and change nothing.
+Without `--apply`, these say what they would write and change nothing. With `--oar` or `--dump`, the simulator starts once it is written, and the command waits until the region is loaded.
 
 ## Existing region configuration
 
