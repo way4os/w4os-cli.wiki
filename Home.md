@@ -64,8 +64,8 @@ See [Installation](./Installation) for repository setup, requirements, and comma
 ### git clone (all platforms... supposedly)
 
 ```bash
-git clone https://github.com/GuduleLapointe/opensim-cli.git
-cd opensim-cli
+git clone https://github.com/way4os/w4os-cli.git
+cd w4os-cli
 composer install
 ./kickstart.sh # with --setup to configure the server immediately
 ```
