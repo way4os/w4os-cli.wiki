@@ -95,8 +95,8 @@ See [Installation](./Installation) for platform-specific steps.
 
 Supported and tested systems:
 
-- Debian 12/13
-- Ubuntu 24.04/26.04
+- Debian 13, Ubuntu 24.04/26.04
+- Debian 12, the grid without its website: the website (w4os-site) needs PHP 8.3 or newer, so Debian 13 or Ubuntu 24.04+
 - macOS 13.7.8+
 
 For command-specific help, run `opensim COMMAND --help`.
