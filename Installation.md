@@ -3,7 +3,7 @@
 Download the installer, then run it. The installer installs the OpenSim packages and their dependencies; setup starts only when requested.
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/way4os/w4os-cli/master/kickstart.sh -o kickstart.sh
+curl -fsSL https://raw.githubusercontent.com/way4os/w4os-cli/charm-dev/kickstart.sh -o kickstart.sh
 chmod +x kickstart.sh
 ./kickstart.sh --setup
 ```
@@ -13,7 +13,7 @@ Omit `--setup` to install without creating a grid or simulator yet. You can run 
 The one-command alternative installs packages only:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/way4os/w4os-cli/master/kickstart.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/way4os/w4os-cli/charm-dev/kickstart.sh | sudo bash
 ```
 
 ## Install on another server over SSH
