@@ -36,6 +36,7 @@ opensim ports --ufw --private-address 192.168.1.10
 - Console ports (Robust and simulators) are reachable only from the management host(s), a setting of their own (often the Robust server, not necessarily). Nothing else is restricted on the simulator side.
 - A simulator has no private listener: it is a client of the Robust private port. Simulators do not talk to each other on private or console ports (region crossings, teleports and Hypergrid use the public http port).
 - Public and private Robust URLs use the same host. Private networks are out of scope for now.
+- The engine API of a grid, for the sites of the same machine, listens on 127.0.0.1 only, on a port of the grid: the first free one of its block after its own ports, its console (x4) left to it, so 8005 for a grid on 8002. `opensim ports` lists it as `local`; it is never published and never opened. `opensim web GRID api` gives the web server config and the `api_url` of the site with that port.
 
 Print real `ufw allow from` rules for the Robust private port with `--from`, and for the console ports with `--manage-from`. Each takes IPv4 or IPv6 addresses (or `address/prefix`), separated by commas:
 
