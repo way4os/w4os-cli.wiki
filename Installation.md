@@ -35,7 +35,7 @@ sudo apt install opensim-kit
 opensim setup
 ```
 
-`opensim-kit` brings the latest core and its essential modules, the command line (`w4os-cli`), the engine (`w4os-engine`), the website of a grid with its helpers (`w4os-site`) and a database server. For the command line and the engine alone: `sudo apt install --no-install-recommends w4os-cli`.
+`opensim-kit` brings the latest core and its essential modules, the command line (`w4os-cli`), the engine (`w4os-engine`), the website of a grid (`w4os-site`), its helpers (`w4os-helpers`, recommended: the economy, the search, the offline messages V1) and a database server. `sudo apt install --no-install-recommends opensim-kit` leaves the helpers out. For the command line and the engine alone: `sudo apt install --no-install-recommends w4os-cli`.
 
 ## Beside an install of before the kit
 
