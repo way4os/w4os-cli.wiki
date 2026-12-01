@@ -3,5 +3,6 @@
 - [[First-Setup|First setup]]
 - [[Managing-Instances|Managing instances]]
 - [[Ports-and-Firewall|Ports and firewall]]
+- [[Containers|Run a grid in a container]]
 - [[Archives-and-Backups|Archives and backups]]
 - [[Troubleshooting]]
