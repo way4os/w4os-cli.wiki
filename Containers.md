@@ -335,19 +335,20 @@ step 2 again, then:
 podman exec -it mygrid-grid bash
 cd /root && curl -fsSL -O https://raw.githubusercontent.com/way4os/w4os-cli/charm-dev/kickstart.sh && chmod +x kickstart.sh
 ./kickstart.sh --unstable --yes
-systemctl restart opensim
 opensim status
 ```
 ```
 ✓ Packages (257)
 ✓ Modules of the grids (1)
 ✓ .NET 8 runtime
+✓ Instances
 ✓ Installed
 ...
-2 up - 0 avatars - cpu 64.3% - mem 3.9% - rss 316024
+2 up - 0 avatars - cpu 70.3% - mem 3.9% - rss 315324
 ```
 
-Kickstart puts back the module packages the grids use (here the 3D map). Then step 5 again, without the key.
+Kickstart puts back the module packages the grids use (here the 3D map), then starts the grids. Then step 5 again, without
+the key.
 Kickstart finds the grid in the volumes; the avatars, regions and settings are there.
 To change the ports, the pod itself is recreated (`podman pod rm -f mygrid`, then step 2 and the site of step 6).
 
@@ -378,9 +379,8 @@ docker run -d --name mygrid-site --network container:mygrid-grid \
 
 ## Known limits
 
-- Needs w4os-engine and kickstart from 2026-12-02 or later. With older packages, the setup stops with "the owner of its
-  estate ... is not an account of its grid", and viewers are sent to the address of the container.
-- After recreating the grid container, `opensim.service` is restarted by hand (step 8).
+- Needs w4os-engine 3.0.0~beta.15+145 and kickstart from 2026-12-02 or later. With older packages, the setup stops
+  with "the owner of its estate ... is not an account of its grid", and viewers are sent to the address of the container.
 - Tested with rootful Podman 5.7 (Ubuntu 26.04) and Docker 29 (Ubuntu 24.04), Debian 13 in the container, on a local
   network: the grid at an IP address, the web front on plain HTTP. HTTPS with a public name (step 5) and rootless
   containers are not tested yet.
