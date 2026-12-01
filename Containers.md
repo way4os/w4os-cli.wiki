@@ -66,7 +66,7 @@ podman build -t localhost/opensim-host:debian13 .
 
 The ports are those of the grid: published once, here. The defaults are `8002` for Robust, `9000` and `9001/udp` for the
 first simulator. A second region needs `9002/udp`; a second simulator `9010/tcp` and `9011/udp`. Publish them now, or
-recreate the pod later (step 9).
+recreate the pod later (step 8).
 
 ```bash
 podman pod create --name mygrid --hostname mygrid \
@@ -146,30 +146,25 @@ Review
 Edit [1-31, Enter to continue]:
 ```
 
-The folders are the volumes of step 2. Press Enter, then **Start**.
-
-## 4. Two lines to correct (until the next engine release)
-
-With the current beta, the setup stops at the start of the region:
+The folders are the volumes of step 2. Press Enter, then **Start**. The setup makes the databases, starts the grid, makes
+the owner and the region. Its last step, the website, has no web server here: choose **Skip**. The website has its own
+container (step 6).
 
 ```
-setup: [ERROR] my_grid.welcome stopped: the owner of its estate, Grid Owner, is not an account of its grid.
+Website failed
+web: [ERROR] no Caddy nor Apache on this machine: the Quick Start website is put beside a site of one of them
+  1) Retry
+  2) Skip
+Choose [1-2]: 2
+Grid       My Grid (my_grid)
+Login      http://grid.example.org:8002
+Website    not installed: a rerun installs it
 ```
 
-The account is made; the simulator could not reach Robust. In a container, the address of the grid leads to the host, and
-the private port of Robust (8003) is not published, on purpose. Tell the simulator to reach Robust inside the container,
-and tell its region its public address:
+The simulator reaches Robust inside the container (`PrivURL = "http://127.0.0.1"`), and the region announces the address of
+the grid (`ExternalHostName = grid.example.org`): viewers reach it through the published ports.
 
-```bash
-sed -i '/^LogsDirectory/a PrivURL = "http://127.0.0.1"' /etc/opensim/grids/my_grid/sims/my_grid.welcome.ini
-sed -i 's/^ExternalHostName.*/ExternalHostName = grid.example.org/' \
-  /etc/opensim/grids/my_grid/sims/my_grid.welcome/regions/Welcome.ini
-systemctl restart opensim
-```
-
-Without the second line, viewers are sent to the address of the container (`10.88.0.x`) and cannot connect.
-
-## 5. Check the grid
+## 4. Check the grid
 
 ```bash
 opensim status
@@ -192,7 +187,7 @@ curl http://grid.example.org:8002/get_grid_info
 
 Then sign in with a viewer: login URI `http://grid.example.org:8002/`, the owner avatar.
 
-## 6. The web front of the grid
+## 5. The web front of the grid
 
 The helpers (search, profiles, splash page, economy) and the engine API need the files of the grid: they run in the grid
 container, with Caddy. Still in the grid container:
@@ -236,7 +231,7 @@ api-key: key 62f4d50f (w4os-site) made; it is shown once, keep it now
 
 Leave the grid container (`exit`).
 
-## 7. The website container
+## 6. The website container
 
 The w4os site, from the same base image, in the same pod:
 
@@ -286,7 +281,7 @@ A WordPress site with the w4os plugin works the same way: `engine: remote`, the 
 the API is `http://127.0.0.1:8005/api`. On another machine, the API must be reached over a private network (a VPN such as
 WireGuard): publish it only on that network's address, never on the public one.
 
-## 8. Volumes and backups
+## 7. Volumes and backups
 
 | Volume | Path in the container | What it holds |
 | --- | --- | --- |
@@ -318,7 +313,7 @@ Every night at 03:30:
 podman exec mygrid-grid systemctl enable --now opensim-backup.timer
 ```
 
-## 9. Stop, update, recreate
+## 8. Stop, update, recreate
 
 Stop and start: the regions shut down cleanly (about 10 seconds), and the grid starts again with the container.
 
@@ -340,13 +335,21 @@ step 2 again, then:
 podman exec -it mygrid-grid bash
 cd /root && curl -fsSL -O https://raw.githubusercontent.com/way4os/w4os-cli/charm-dev/kickstart.sh && chmod +x kickstart.sh
 ./kickstart.sh --unstable --yes
-apt-get install -y opensim-0.9.3.0-maptiles    # the 3D map: the setup had installed it
 systemctl restart opensim
 opensim status
 ```
+```
+✓ Packages (257)
+✓ Modules of the grids (1)
+✓ .NET 8 runtime
+✓ Installed
+...
+2 up - 0 avatars - cpu 64.3% - mem 3.9% - rss 316024
+```
 
-Then step 6 again, without the key. Kickstart finds the grid in the volumes; the avatars, regions and settings are there.
-To change the ports, the pod itself is recreated (`podman pod rm -f mygrid`, then step 2 and the site of step 7).
+Kickstart puts back the module packages the grids use (here the 3D map). Then step 5 again, without the key.
+Kickstart finds the grid in the volumes; the avatars, regions and settings are there.
+To change the ports, the pod itself is recreated (`podman pod rm -f mygrid`, then step 2 and the site of step 6).
 
 ## Docker
 
@@ -375,11 +378,11 @@ docker run -d --name mygrid-site --network container:mygrid-grid \
 
 ## Known limits
 
-- Step 4 is needed until the engine release that fixes it.
-- After recreating the grid container, the 3D map package is installed by hand (step 9), and `opensim.service` is
-  restarted by hand.
+- Needs w4os-engine and kickstart from 2026-12-02 or later. With older packages, the setup stops with "the owner of its
+  estate ... is not an account of its grid", and viewers are sent to the address of the container.
+- After recreating the grid container, `opensim.service` is restarted by hand (step 8).
 - Tested with rootful Podman 5.7 (Ubuntu 26.04) and Docker 29 (Ubuntu 24.04), Debian 13 in the container, on a local
-  network: the grid at an IP address, the web front on plain HTTP. HTTPS with a public name (step 6) and rootless
+  network: the grid at an IP address, the web front on plain HTTP. HTTPS with a public name (step 5) and rootless
   containers are not tested yet.
 - Simulators on other machines, joining this grid, need the private port 8003: not covered here.
 - One grid per pod. A second grid takes other ports (8102, 9100...), chosen in its setup and published by its own pod.
